@@ -1,4 +1,5 @@
-from fastapi import APIRouter
+from typing import Annotated
+from fastapi import APIRouter, File, UploadFile, Form, HTTPException
 
 router = APIRouter(
     prefix="/bulk-upload",
@@ -21,9 +22,17 @@ async def upload_bulk_data():
     return []
 
 @router.post("/api/uploadFile")
-async def upload_file():
+async def upload_file(file: UploadFile = File(...)):
     """
     Endpoint to handle file uploads.
     """
-    # Logic for handling file uploads goes here
-    return []
+    try:
+        contents = file.file.read()
+        with open(file.filename, 'wb') as f:
+            f.write(contents)
+    except Exception:
+        raise HTTPException(status_code=500, detail='Something went wrong')
+    finally:
+        file.file.close()
+
+    return {"message": f"Successfully uploaded {file.filename}"}
