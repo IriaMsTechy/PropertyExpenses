@@ -1,6 +1,6 @@
+import asyncio
 import pandas as pd
 from pydantic import ValidationError
-
 from Models.PropertyModel import PropertyModel
 
 async def parse_excel_file(file_path: str) -> pd.DataFrame:
@@ -14,7 +14,12 @@ async def parse_excel_file(file_path: str) -> pd.DataFrame:
     Returns:
         pd.DataFrame: The parsed data as a pandas DataFrame.
     """
-    return pd.read_excel(file_path)
+    return await asyncio.to_thread(
+        pd.read_excel,
+        file_path
+    )
+    """return pd.read_excel(file_path)"""
+
 
 async def parse_df_to_arrayOfPropertyModel(df: pd.DataFrame):
     """
