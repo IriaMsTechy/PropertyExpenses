@@ -10,6 +10,7 @@
         public bool CompletedSale { get; set; }
         public string RejectionReason { get; set; }
         public string FailureReason { get; set; }
+        public DateTime OfferDate { get; set; }
         virtual public PropertyValuation PropertyValuation { get; set; }
         public PropertyOffer()
         {
@@ -20,6 +21,7 @@
             CompletedSale = false;
             RejectionReason = string.Empty;
             FailureReason = string.Empty;
+            OfferDate = DateTime.UtcNow;
             PropertyValuation = new PropertyValuation();
         }
     }
