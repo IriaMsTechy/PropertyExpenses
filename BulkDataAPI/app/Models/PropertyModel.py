@@ -1,5 +1,8 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional
+from .PropertyOfferModel import PropertyOffer
+from .PropertyExpenseModel import PropertyExpense
+from .PropertyValuationModel import PropertyValuation
 
 class PropertyModel(BaseModel):
     Id: Optional[str] = None
@@ -12,11 +15,9 @@ class PropertyModel(BaseModel):
     HasParking: bool
     Owned: bool
     FactoryMonthlyCost: float = Field(0, ge=0)
-
-    # TODO: The following still need to be added to the model comes from .NET API
-    # public List<PropertyOffer> PropertyOffers { get; set; }
-    # public List<PropertyExpense> PropertyExpenses { get; set; }
-    # public List<PropertyValuation> PropertyValuations { get; set; }
+    PropertyOffers: list[PropertyOffer] = []
+    PropertyExpenses: list[PropertyExpense] = []
+    PropertyValuations: list[PropertyValuation] = []
 
     @field_validator('PostCode')
     def post_code_must_be_valid(cls, v):
